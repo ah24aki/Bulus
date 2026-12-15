@@ -1,0 +1,5 @@
+# Copy this file to "application-local.properties" in the server folder
+# and fill in your own values. That file is git-ignored.
+spring.datasource.url=jdbc:postgresql://localhost:5432/etkinlik_db
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_DB_PASSWORD
