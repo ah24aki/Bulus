@@ -14,7 +14,7 @@ class _Note {
   _Note(this.icon, this.color, this.title, this.subtitle);
 }
 
-// Bildirimler: katıldığın etkinliklerin hatırlatması ve yeni etkinlikler
+// Notifications: reminders for joined events and newly added events
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
 
@@ -44,7 +44,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       final all = await ApiService.getEvents();
       final List<_Note> notes = [];
 
-      // 1) Katıldığın yaklaşan etkinlikler
+      // 1) Upcoming events the user joined
       final List<Event> joined = List.of(mine['joined']!);
       joined.sort((a, b) => a.startTime.compareTo(b.startTime));
       for (final e in joined) {
@@ -61,7 +61,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         }
       }
 
-      // 2) Başkalarının eklediği son etkinlikler
+      // 2) Recent events created by others
       final List<int> joinedIds = [];
       for (final e in mine['joined']!) {
         joinedIds.add(e.id);

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 
-// OpenStreetMap harita karoları (ücretsiz, anahtar gerekmez)
+// OpenStreetMap tiles (free, no API key needed)
 TileLayer osmTileLayer() {
   return TileLayer(
     urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -9,7 +9,7 @@ TileLayer osmTileLayer() {
   );
 }
 
-// OpenStreetMap lisansı gereği kaynak belirtilir
+// Attribution required by the OpenStreetMap license
 Widget osmAttribution() {
   return const RichAttributionWidget(
     alignment: AttributionAlignment.bottomLeft,
@@ -19,7 +19,7 @@ Widget osmAttribution() {
   );
 }
 
-// Haritadaki konum işareti
+// Map pin marker
 Widget pinIcon(Color color, {double size = 42}) {
   return Icon(
     Icons.location_on,

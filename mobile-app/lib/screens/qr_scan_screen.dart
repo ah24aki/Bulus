@@ -5,7 +5,7 @@ import '../session.dart';
 import '../theme.dart';
 import '../utils.dart';
 
-// Etkinlik QR kodunu okutarak yoklama verir. QR içeriği: bulus:event:ID
+// Scans an event QR code to check in. QR payload: bulus:event:ID
 class QrScanScreen extends StatefulWidget {
   final int eventId;
 
@@ -31,7 +31,7 @@ class _QrScanScreenState extends State<QrScanScreen> {
 
   void _fail(String text) {
     showMessage(context, text, error: true);
-    // 2 saniye sonra tekrar okumaya izin ver
+    // Allow scanning again after 2 seconds
     Future.delayed(const Duration(seconds: 2), () {
       _handled = false;
     });

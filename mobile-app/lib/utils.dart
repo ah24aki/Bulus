@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
 import 'theme.dart';
 
-// Bingöl Üniversitesi civarı: konum alınamazsa harita buradan açılır
+// Bingöl University area: the map opens here when location is unavailable
 final LatLng kDefaultCenter = LatLng(38.8847, 40.4980);
 
 const List<String> kCategories = ['Müzik', 'Spor', 'Eğitim', 'Sosyal', 'Kültür'];
@@ -43,7 +43,7 @@ String formatTime(DateTime d) {
 
 String formatDateTime(DateTime d) => '${formatDate(d)} · ${formatTime(d)}';
 
-// Hata nesnesini kullanıcıya gösterilecek metne çevirir
+// Converts an error into a user-facing message
 String errorMessage(Object e) {
   if (e is SocketException || e is TimeoutException) {
     return 'Sunucuya bağlanılamadı. Sunucunun çalıştığından emin ol.';
@@ -62,7 +62,7 @@ void showMessage(BuildContext context, String text, {bool error = false}) {
   );
 }
 
-// "2 saat sonra", "3 gün sonra" gibi metin üretir
+// Builds relative text such as "2 saat sonra" (in 2 hours)
 String untilText(DateTime t) {
   final diff = t.difference(DateTime.now());
   if (diff.isNegative) {

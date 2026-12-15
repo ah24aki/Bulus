@@ -40,7 +40,7 @@ class _MapScreenState extends State<MapScreen> {
     super.dispose();
   }
 
-  // Etkinlikleri sunucudan çek
+  // Fetch events from the server
   Future<void> _loadEvents() async {
     try {
       final events = await ApiService.getEvents();
@@ -58,7 +58,7 @@ class _MapScreenState extends State<MapScreen> {
     }
   }
 
-  // Kullanıcının konumunu al (izin iste)
+  // Get the user's location (asks for permission)
   Future<void> _locate() async {
     try {
       final enabled = await Geolocator.isLocationServiceEnabled();
@@ -83,7 +83,7 @@ class _MapScreenState extends State<MapScreen> {
     }
   }
 
-  // Filtreye uyan etkinlikler
+  // Events matching the search and category filter
   List<Event> _filteredEvents() {
     final List<Event> result = [];
     for (final e in _events) {
@@ -113,7 +113,7 @@ class _MapScreenState extends State<MapScreen> {
               setState(() {
                 _selected = e;
               });
-              // Seçilen etkinliği haritanın ortasına getir
+              // Center the map on the selected event
               _mapController.move(LatLng(e.latitude, e.longitude), _mapController.camera.zoom);
             },
             child: pinIcon(categoryColor(e.category), size: selected ? 50 : 40),
@@ -122,7 +122,7 @@ class _MapScreenState extends State<MapScreen> {
       );
     }
 
-    // Kullanıcının konumu (mavi nokta)
+    // User location (blue dot)
     if (_myPosition != null) {
       markers.add(
         Marker(
@@ -180,7 +180,7 @@ class _MapScreenState extends State<MapScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          // ---- Harita ----
+          // ---- Map ----
           FlutterMap(
             mapController: _mapController,
             options: MapOptions(
@@ -199,7 +199,7 @@ class _MapScreenState extends State<MapScreen> {
             ],
           ),
 
-          // ---- Üst arama ve filtre ----
+          // ---- Search bar and category filter ----
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
@@ -285,7 +285,7 @@ class _MapScreenState extends State<MapScreen> {
 
           if (_loading) const Center(child: CircularProgressIndicator()),
 
-          // ---- Sağ alttaki butonlar ----
+          // ---- Floating action buttons ----
           Positioned(
             right: 14,
             bottom: _selected == null ? 20 : 170,
@@ -323,7 +323,7 @@ class _MapScreenState extends State<MapScreen> {
             ),
           ),
 
-          // ---- Seçilen etkinlik kartı ----
+          // ---- Selected event card ----
           Positioned(
             left: 14,
             right: 14,

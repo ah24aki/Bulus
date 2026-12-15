@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'models/user.dart';
 
-// Giriş yapmış kullanıcıyı tutar ve telefona kaydeder
+// Holds the signed-in user and persists it on the device
 class Session {
   static User? user;
 

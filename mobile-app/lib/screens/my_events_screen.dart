@@ -23,7 +23,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
   List<Event> _created = [];
   bool _loading = true;
   String? _error;
-  int _tab = 0; // 0: katıldıklarım, 1: oluşturduklarım
+  int _tab = 0; // 0: joined, 1: created
 
   @override
   void initState() {

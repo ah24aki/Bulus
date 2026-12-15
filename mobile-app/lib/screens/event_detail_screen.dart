@@ -38,7 +38,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     try {
       final event = await ApiService.getEvent(widget.eventId);
 
-      // Kullanıcı bu etkinliğe katılmış mı?
+      // Has the user joined this event?
       bool joined = false;
       if (Session.isLoggedIn) {
         final mine = await ApiService.getUserEvents(Session.user!.id);
@@ -165,7 +165,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   }
 
   Widget _buildButtons() {
-    // Geçmiş etkinliğe katılım kapalı
+    // Joining is closed for past events
     if (!_isOrganizer && !_joined && isPast(_event!.startTime)) {
       return OutlinedButton(
         onPressed: null,
@@ -274,7 +274,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     return Scaffold(
       body: Column(
         children: [
-          // ---- Harita ----
+          // ---- Map ----
           SizedBox(
             height: 230,
             child: Stack(
@@ -316,7 +316,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             ),
           ),
 
-          // ---- Bilgiler ----
+          // ---- Details ----
           Expanded(
             child: RefreshIndicator(
               onRefresh: _load,

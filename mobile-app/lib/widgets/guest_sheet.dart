@@ -4,7 +4,7 @@ import '../theme.dart';
 import '../screens/login_screen.dart';
 import '../screens/register_screen.dart';
 
-// Giriş yapmamış (misafir) kullanıcı için uyarı penceresi
+// Sign-in prompt shown to guest users
 void showGuestSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
@@ -71,7 +71,7 @@ void showGuestSheet(BuildContext context) {
   );
 }
 
-// Kullanıcı giriş yapmışsa true döner; yapmamışsa uyarıyı açar ve false döner
+// Returns true if signed in; otherwise shows the prompt and returns false
 bool requireLogin(BuildContext context) {
   if (Session.isLoggedIn) {
     return true;

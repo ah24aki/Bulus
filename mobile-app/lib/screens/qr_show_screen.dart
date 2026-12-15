@@ -4,7 +4,7 @@ import '../models/event.dart';
 import '../theme.dart';
 import '../utils.dart';
 
-// Düzenleyen için: katılımcıların okutacağı QR kodunu gösterir
+// For organizers: shows the QR code attendees scan
 class QrShowScreen extends StatelessWidget {
   final Event event;
 

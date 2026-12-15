@@ -4,14 +4,14 @@ import '../models/user.dart';
 import '../models/event.dart';
 
 class ApiService {
-  // Sunucu adresi derleme sırasında verilebilir:
+  // The server URL can be set at build time:
   //   flutter run --dart-define=API_URL=http://192.168.1.10:8080/api
-  // Varsayılan 10.0.2.2 = emülatörden bilgisayara giden adres
+  // Default 10.0.2.2 = the host machine as seen from the Android emulator
   static const String baseUrl =
       String.fromEnvironment('API_URL', defaultValue: 'http://10.0.2.2:8080/api');
   static const Map<String, String> _json = {'Content-Type': 'application/json'};
 
-  // Cevabı okur. Başarısızsa flutter run --release -d ce091719289a0712057esunucunun mesajını hata olarak fırlatır.
+  // Parses the response; on failure throws the server's error message.
   static dynamic _handle(http.Response response, {int okMin = 200, int okMax = 299}) {
     dynamic data;
     if (response.bodyBytes.isNotEmpty) {
@@ -36,7 +36,7 @@ class ApiService {
         .timeout(const Duration(seconds: 10));
   }
 
-  // ---------- Hesap ----------
+  // ---------- Auth ----------
   static Future<User> register(
       String fullName, String username, String email, String password) async {
     final response = await _post('/auth/register', {
@@ -53,7 +53,7 @@ class ApiService {
     return User.fromJson(_handle(response));
   }
 
-  // ---------- Etkinlikler ----------
+  // ---------- Events ----------
   static List<Event> _toEvents(dynamic data) {
     final List<Event> list = [];
     for (var item in data) {
@@ -119,7 +119,7 @@ class ApiService {
     _handle(response);
   }
 
-  // Dönen map: 'joined' ve 'created' listeleri
+  // Returns a map with 'joined' and 'created' lists
   static Future<Map<String, List<Event>>> getUserEvents(int userId) async {
     final response = await _get('/events/user/$userId');
     final data = _handle(response);

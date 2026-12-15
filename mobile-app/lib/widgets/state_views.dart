@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
 
-// Liste boşken gösterilen ekran
+// Shown when a list is empty
 class EmptyView extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -60,7 +60,7 @@ class EmptyView extends StatelessWidget {
   }
 }
 
-// Sunucuya ulaşılamadığında gösterilen ekran ("Tekrar dene" düğmesi ile)
+// Shown when the server is unreachable (with a retry button)
 class ErrorView extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;
@@ -111,7 +111,7 @@ class ErrorView extends StatelessWidget {
   }
 }
 
-// Yüklenirken gösterilen yanıp sönen yer tutucu kartlar
+// Pulsing placeholder cards shown while loading
 class SkeletonList extends StatefulWidget {
   final int count;
 

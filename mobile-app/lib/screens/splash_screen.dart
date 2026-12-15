@@ -26,7 +26,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
     Widget next;
     if (Session.isLoggedIn) {
-      next = const HomeShell(); // zaten giriş yapmış
+      next = const HomeShell(); // already signed in
     } else if (seen) {
       next = const WelcomeScreen();
     } else {

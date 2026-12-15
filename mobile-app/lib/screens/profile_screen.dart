@@ -39,7 +39,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  // Rozet sayısı: katılım ve düzenlemeye göre
+  // Badge count based on attendance and organized events
   int _badgeCount() {
     int count = 0;
     if (_joined >= 1) count++;

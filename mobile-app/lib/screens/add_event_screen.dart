@@ -24,8 +24,8 @@ class _AddEventScreenState extends State<AddEventScreen> {
   String _category = kCategories[0];
   DateTime _date = DateTime.now().add(const Duration(days: 1));
   TimeOfDay _time = const TimeOfDay(hour: 18, minute: 0);
-  LatLng? _picked; // haritadan seçilen konum
-  bool _mapTouched = false; // harita sürüklenirken sayfa kaymasın
+  LatLng? _picked; // location picked on the map
+  bool _mapTouched = false; // stop page scrolling while the map is dragged
   bool _loading = false;
   final MapController _mapController = MapController();
 
@@ -58,7 +58,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
       context: context,
       initialTime: _time,
       builder: (context, child) {
-        // 24 saat formatı
+        // 24-hour format
         return MediaQuery(
           data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
           child: child!,
@@ -78,7 +78,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
     return '$h:$m';
   }
 
-  // Kullanıcının konumunu seçili konum yap
+  // Use the user's current location as the picked location
   Future<void> _useMyLocation() async {
     try {
       final enabled = await Geolocator.isLocationServiceEnabled();

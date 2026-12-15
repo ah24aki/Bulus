@@ -32,7 +32,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
-  // Şifre gücü: 0 - 4
+  // Password strength: 0 - 4
   int _strength() {
     final p = _password.text;
     int score = 0;

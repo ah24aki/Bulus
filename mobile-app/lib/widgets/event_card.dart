@@ -3,7 +3,7 @@ import '../models/event.dart';
 import '../theme.dart';
 import '../utils.dart';
 
-// Listelerde kullanılan etkinlik kartı
+// Event card used in lists
 class EventCard extends StatelessWidget {
   final Event event;
   final VoidCallback? onTap;

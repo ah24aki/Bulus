@@ -39,7 +39,7 @@ public class EventController {
         this.attendanceRepository = attendanceRepository;
     }
 
-    // ---------- كل الفعاليات (للخريطة) ----------
+    // ---------- All events (map) ----------
     @GetMapping
     public List<EventResponse> getAll() {
         List<Event> events = eventRepository.findAll();
@@ -50,7 +50,7 @@ public class EventController {
         return result;
     }
 
-    // ---------- فعالية واحدة ----------
+    // ---------- Single event ----------
     @GetMapping("/{id}")
     public ResponseEntity<Object> getOne(@PathVariable Long id) {
         Optional<Event> found = eventRepository.findById(id);
@@ -60,7 +60,7 @@ public class EventController {
         return ResponseEntity.ok(toResponse(found.get()));
     }
 
-    // ---------- إضافة فعالية ----------
+    // ---------- Create event ----------
     @PostMapping
     public ResponseEntity<Object> create(@RequestBody CreateEventRequest request) {
 
@@ -89,7 +89,7 @@ public class EventController {
         return ResponseEntity.status(HttpStatus.CREATED).body(toResponse(saved));
     }
 
-    // ---------- حذف فعالية (للمنظّم فقط) ----------
+    // ---------- Delete event (organizer only) ----------
     @Transactional
     @DeleteMapping("/{id}")
     public ResponseEntity<Object> delete(@PathVariable Long id, @RequestParam Long userId) {
@@ -109,7 +109,7 @@ public class EventController {
         return ResponseEntity.noContent().build();
     }
 
-    // ---------- الانضمام لفعالية ----------
+    // ---------- Join event ----------
     @PostMapping("/{id}/join")
     public ResponseEntity<Object> join(@PathVariable Long id, @RequestBody UserIdRequest request) {
 
@@ -121,20 +121,20 @@ public class EventController {
             return errorResponse(HttpStatus.BAD_REQUEST, "Kullanıcı bulunamadı");
         }
 
-        // Biten etkinliğe katılım kapalı
+        // Joining is closed once the event has ended
         Event target = found.get();
         LocalDateTime end = target.getEndTime() != null ? target.getEndTime() : target.getStartTime().plusHours(3);
         if (LocalDateTime.now().isAfter(end)) {
             return errorResponse(HttpStatus.BAD_REQUEST, "Etkinlik sona erdi");
         }
 
-        // هل انضم من قبل؟
+        // Already joined?
         Optional<Attendance> old = attendanceRepository.findByEventIdAndUserId(id, request.getUserId());
         if (old.isPresent()) {
             return errorResponse(HttpStatus.CONFLICT, "Zaten katıldınız");
         }
 
-        // هل الفعالية ممتلئة؟
+        // Is the event full?
         Integer capacity = found.get().getCapacity();
         long count = attendanceRepository.countByEventId(id);
         if (capacity != null && capacity > 0 && count >= capacity) {
@@ -151,7 +151,7 @@ public class EventController {
         return ResponseEntity.ok(body);
     }
 
-    // ---------- تسجيل الحضور بـ QR ----------
+    // ---------- QR check-in ----------
     @PostMapping("/{id}/checkin")
     public ResponseEntity<Object> checkin(@PathVariable Long id, @RequestBody UserIdRequest request) {
 
@@ -163,7 +163,7 @@ public class EventController {
             return errorResponse(HttpStatus.BAD_REQUEST, "Kullanıcı bulunamadı");
         }
 
-        // Yoklama yalnızca etkinlikten 1 saat önce başlar, bitiş saatinde kapanır
+        // Check-in opens 1 hour before the start and closes at the end time
         Event ev = foundEvent.get();
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime opens = ev.getStartTime().minusHours(1);
@@ -192,7 +192,7 @@ public class EventController {
         return ResponseEntity.ok(body);
     }
 
-    // ---------- فعالياتي (انضممت إليها + أنشأتها) ----------
+    // ---------- User's events (joined + created) ----------
     @GetMapping("/user/{userId}")
     public Map<String, List<EventResponse>> userEvents(@PathVariable Long userId) {
 
@@ -217,7 +217,7 @@ public class EventController {
         return result;
     }
 
-    // ---------- الفعاليات القريبة مني ----------
+    // ---------- Nearby events ----------
     @GetMapping("/nearby")
     public List<EventResponse> nearby(@RequestParam double lat,
                                       @RequestParam double lng,
@@ -233,12 +233,12 @@ public class EventController {
                 result.add(r);
             }
         }
-        // رتّب من الأقرب إلى الأبعد
+        // Sort from nearest to farthest
         Collections.sort(result, (a, b) -> Double.compare(a.getDistanceKm(), b.getDistanceKm()));
         return result;
     }
 
-    // ---------- حساب المسافة بالكيلومتر بين نقطتين ----------
+    // ---------- Distance in km between two points (Haversine) ----------
     private double distanceKm(double lat1, double lon1, double lat2, double lon2) {
         double earthRadius = 6371;
         double dLat = Math.toRadians(lat2 - lat1);
@@ -250,7 +250,7 @@ public class EventController {
         return earthRadius * c;
     }
 
-    // ---------- تحويل Event إلى EventResponse ----------
+    // ---------- Map Event to EventResponse ----------
     private EventResponse toResponse(Event e) {
         String organizerName = "";
         Optional<User> organizer = userRepository.findById(e.getOrganizerId());
@@ -265,7 +265,7 @@ public class EventController {
                 e.getOrganizerId(), organizerName, count);
     }
 
-    // ---------- دالة مساعدة لرسائل الخطأ ----------
+    // ---------- Error response helper ----------
     private ResponseEntity<Object> errorResponse(HttpStatus status, String message) {
         Map<String, String> body = new HashMap<>();
         body.put("message", message);

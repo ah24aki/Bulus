@@ -21,7 +21,7 @@ class _NearbyScreenState extends State<NearbyScreen> {
   bool _loading = true;
   String? _error;
   double _radius = 25; // km
-  bool _useCampus = false; // true: kampüs merkezini kullan
+  bool _useCampus = false; // true: use the campus center
   LatLng? _myPosition;
 
   @override
@@ -33,7 +33,7 @@ class _NearbyScreenState extends State<NearbyScreen> {
   Future<void> _start() async {
     await _locate();
     if (_myPosition == null) {
-      _useCampus = true; // konum yoksa kampüs merkezini kullan
+      _useCampus = true; // no location: fall back to the campus center
     }
     await _load();
   }
