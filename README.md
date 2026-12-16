@@ -13,7 +13,7 @@
 
 [English](#english) · [Türkçe](#türkçe)
 
-<img src="docs/screenshots/overview.png" alt="Buluş screens: welcome, map and create event" width="820"/>
+<img src="docs/screenshots/bulus-showcase.png" alt="Buluş screens: map, event details, nearby events and my events" width="860"/>
 
 </div>
 
@@ -41,6 +41,10 @@ On campus, event announcements get lost in group chats. People don't know **wher
 - 👀 **Guest mode** — browse the map without an account; joining or creating asks you to sign in
 - 🗂️ **My events** — events I created and events I joined
 - 🔒 **Ownership rules** — only the organizer can delete an event
+
+### Screenshots
+
+<img src="docs/screenshots/bulus-all-screens.png" alt="All Buluş screens: welcome, map, nearby events, event details, my events and profile" width="760"/>
 
 ### Architecture
 
